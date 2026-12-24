@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLOUDIFY — Next-Gen Cloud Hardware &amp; AI Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Subtle Top Announcement Ribbon -->
+  <div class="announcement-bar" id="topPromoStrip">
+    <div class="announcement-inner container-main">
+      <span class="announce-pill">LAUNCH</span>
+      <span>Free Express Shipping over $50 · Use <code>CLOUDX10</code> (10% off) or <code>WELCOME20</code> ($20 off
+        $100+)</span>
+    </div>
+    <button class="promo-close" id="closePromoStrip" aria-label="Dismiss announcement">&times;</button>
+  </div>
+
+  <!-- Floating Glassmorphic Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-glass container-main">
+      <a href="#top" class="brand-logo" id="brandLogo" aria-label="QUIKLY Home">
+        <div class="brand-mark">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cxBrandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5" />
+                <stop offset="1" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#cxBrandGrad)" />
+            <path
+              d="M11 22.5H24.5C26.7 22.5 28.4 20.9 28.4 18.8C28.4 16.9 27 15.3 25.1 15.1C24.5 11.7 21.5 9.3 17.9 9.3C13.8 9.3 10.6 12.5 10.5 16.5C8.7 16.9 7.5 18.5 7.5 20.3C7.5 21.5 8.5 22.5 11 22.5Z"
+              stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="17.5" r="2" fill="#A5F3FC" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">QUIKLY</span>
+          <span class="brand-sub">SOLUTION</span>
+        </div>
+      </a>
+
+      <!-- Spotlight Search Bar -->
+      <form class="spotlight-search" id="searchForm" role="search" autocomplete="off">
+        <select class="search-scope" id="searchCategory" aria-label="Search category">
+          <option value="all">All Gear</option>
+          <option value="Cloud Hardware">Cloud Hardware</option>
+          <option value="Audio & Smart">Audio &amp; Smart</option>
+          <option value="Workstations">Workstations</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Software & Plans">Software &amp; Plans</option>
+        </select>
+        <div class="search-input-wrap">
+          <svg class="search-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input"
+            placeholder="Search EdgeCore NPU, 34&quot; displays, studio gear..." aria-label="Search products" />
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search"
+            hidden>&times;</button>
+          <div class="search-suggestions" id="searchSuggestions" role="listbox" hidden></div>
+        </div>
+        <button type="submit" class="search-go-btn" aria-label="Search">Search</button>
+      </form>
+
+      <!-- Action Pills -->
+      <div class="header-actions">
+        <button class="nav-pill location-pill" id="openLocationModal" type="button" title="Change shipping region">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span id="headerLocationText">Bengaluru 560001</span>
+        </button>
+
+        <button class="nav-pill" id="openAccountModal" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="accountGreeting">Sign in</span>
+        </button>
+
+        <button class="nav-pill" id="openOrdersModal" type="button">
+          <span>Orders</span>
+          <span class="pill-count" id="ordersCountBadge">0</span>
+        </button>
+
+        <button class="nav-icon-pill" id="openWishlistModal" type="button" aria-label="Saved wishlist"
+          title="Saved Wishlist">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+            </path>
+          </svg>
+          <span class="dot-badge" id="wishlistCountBadge">0</span>
+        </button>
+
+        <button class="cart-cta-pill" id="openCartDrawer" type="button" aria-label="Open shopping bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Bag</span>
+          <span class="cart-count-chip" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Minimal Pill Category Ribbon -->
+    <nav class="category-ribbon" aria-label="Product Categories">
+      <div class="category-ribbon-inner container-main">
+        <button class="cat-tab active" data-category="all">Everything</button>
+        <button class="cat-tab" data-filter="deals">⚡ Flash Drops</button>
+        <button class="cat-tab" data-filter="bestsellers">★ Top Rated</button>
+        <button class="cat-tab" data-category="Cloud Hardware">Cloud Hardware</button>
+        <button class="cat-tab" data-category="Workstations">Workstations</button>
+        <button class="cat-tab" data-category="Audio & Smart">Audio &amp; Smart</button>
+        <button class="cat-tab" data-category="Accessories">Accessories</button>
+        <button class="cat-tab" data-category="Software & Plans">Software &amp; Plans</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Original Editorial Split Hero Showcase -->
+    <section class="hero-wrapper container-main" aria-label="Featured Showcase">
+      <div class="hero-stage" id="heroCarousel">
+        <div class="hero-slides" id="heroSlides"></div>
+        <div class="hero-controls">
+          <div class="hero-dots" id="heroDots"></div>
+          <div class="hero-arrows">
+            <button class="hero-nav-btn" id="heroPrev" aria-label="Previous slide">&larr;</button>
+            <button class="hero-nav-btn" id="heroNext" aria-label="Next slide">&rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Metric / Quick-Access Bento Row -->
+      <div class="quick-strip">
+        <button class="quick-tile" data-quick-category="Cloud Hardware">
+          <span class="quick-icon">🖥️</span>
+          <div>
+            <strong>Edge &amp; Cloud Nodes</strong>
+            <span>Local AI servers &amp; 10GbE NAS</span>
+          </div>
+          <span class="quick-arrow">&rarr;</span>
+        </button>
+
+        <button class="quick-tile" data-quick-category="Workstations">
+          <span class="quick-icon">⌨️</span>
+          <div>
+            <strong>Pro Workstations</strong>
+            <span>34&quot; ultrawide displays &amp; decks</span>
+          </div>
+          <span class="quick-arrow">&rarr;</span>
+        </button>
+
+        <button class="quick-tile" data-quick-deals="true">
+          <span class="quick-icon">🔥</span>
+          <div>
+            <strong>Flash Drops</strong>
+            <span>Save up to 35% today</span>
+          </div>
+          <span class="quick-arrow">&rarr;</span>
+        </button>
+
+        <button class="quick-tile quick-tile-accent" id="bentoSignInBtn">
+          <span class="quick-icon">✨</span>
+          <div>
+            <strong id="bentoWelcomeTitle">CloudX Member Access</strong>
+            <span id="bentoWelcomeSub">Sign in for 1-click checkout</span>
+          </div>
+          <span class="quick-arrow">&rarr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Flash Drops Horizontal Showcase -->
+    <section class="flash-section container-main" id="dealsSection">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="eyebrow">LIMITED TIME</span>
+          <h2>Flash Drops</h2>
+          <div class="timer-pill">
+            <span class="pulse-dot"></span>
+            Ends in <strong id="dealTimer">04:42:19</strong>
+          </div>
+        </div>
+        <button class="ghost-link-btn" id="filterDealsBtn">Explore all deals &rarr;</button>
+      </div>
+      <div class="flash-track" id="dealsStrip"></div>
+    </section>
+
+    <!-- Main Storefront Catalog -->
+    <section class="catalog-section container-main" id="catalogSection">
+      <div class="catalog-header-bar">
+        <div class="catalog-header-left">
+          <button class="btn btn-soft mobile-filter-toggle" id="mobileFilterToggle" type="button">
+            ☰ Filters
+          </button>
+          <div>
+            <h2 class="catalog-heading">Curated Hardware &amp; Software</h2>
+            <p class="results-summary" id="resultsSummary">Showing 12 items</p>
+          </div>
+        </div>
+
+        <div class="catalog-header-right">
+          <div class="active-filter-chips" id="activeFilterChips"></div>
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sort-label">Sort</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+              <option value="discount-desc">Biggest Savings</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <!-- Modern Rounded Filter Rail -->
+        <aside class="filter-rail" id="filterSidebar" aria-label="Product filters">
+          <div class="filter-rail-top">
+            <h3>Refine</h3>
+            <button class="ghost-link-btn" id="clearAllFiltersBtn" type="button">Reset</button>
+          </div>
+
+          <div class="filter-block">
+            <h4>Category</h4>
+            <div class="filter-pill-list" id="categoryFilterList">
+              <label class="filter-option"><input type="radio" name="filterCategory" value="all" checked /><span>All
+                  Categories</span></label>
+              <label class="filter-option"><input type="radio" name="filterCategory"
+                  value="Cloud Hardware" /><span>Cloud Hardware</span></label>
+              <label class="filter-option"><input type="radio" name="filterCategory"
+                  value="Workstations" /><span>Workstations</span></label>
+              <label class="filter-option"><input type="radio" name="filterCategory" value="Audio & Smart" /><span>Audio
+                  &amp; Smart</span></label>
+              <label class="filter-option"><input type="radio" name="filterCategory"
+                  value="Accessories" /><span>Accessories</span></label>
+              <label class="filter-option"><input type="radio" name="filterCategory"
+                  value="Software & Plans" /><span>Software &amp; Plans</span></label>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h4>Price Budget</h4>
+            <div class="filter-pill-list">
+              <label class="filter-option"><input type="radio" name="filterPrice" value="all" checked /><span>Any
+                  Price</span></label>
+              <label class="filter-option"><input type="radio" name="filterPrice" value="0-50" /><span>Under
+                  $50</span></label>
+              <label class="filter-option"><input type="radio" name="filterPrice" value="50-150" /><span>$50 –
+                  $150</span></label>
+              <label class="filter-option"><input type="radio" name="filterPrice" value="150-500" /><span>$150 –
+                  $500</span></label>
+              <label class="filter-option"><input type="radio" name="filterPrice"
+                  value="500-99999" /><span>$500+</span></label>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h4>Customer Score</h4>
+            <div class="filter-pill-list">
+              <label class="filter-option"><input type="radio" name="filterRating" value="0" checked /><span>All
+                  Ratings</span></label>
+              <label class="filter-option"><input type="radio" name="filterRating" value="4.5" /><span>★ 4.5 &amp;
+                  above</span></label>
+              <label class="filter-option"><input type="radio" name="filterRating" value="4" /><span>★ 4.0 &amp;
+                  above</span></label>
+              <label class="filter-option"><input type="radio" name="filterRating" value="3.5" /><span>★ 3.5 &amp;
+                  above</span></label>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <h4>Fulfillment &amp; Status</h4>
+            <label class="switch-row">
+              <span>⚡ Next-Day Express</span>
+              <input type="checkbox" id="filterPrimeOnly" />
+            </label>
+            <label class="switch-row">
+              <span>🏷️ Flash Deals Only</span>
+              <input type="checkbox" id="filterDealsOnly" />
+            </label>
+            <label class="switch-row">
+              <span>✓ In Stock Ready</span>
+              <input type="checkbox" id="filterInStockOnly" />
+            </label>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <div class="product-grid-wrap">
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">🧭</div>
+            <h3>Nothing matches those filters</h3>
+            <p>Adjust your search or reset your active filters to view all QUIKLY gear.</p>
+            <button class="btn btn-brand" id="emptyResetBtn" type="button">Show All Products</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Pillars -->
+    <section class="pillars-section container-main">
+      <div class="pillar-item">
+        <div class="pillar-badge">01</div>
+        <h4>2-Year CloudX Warranty</h4>
+        <p>Direct hardware replacement with zero hassle across every device.</p>
+      </div>
+      <div class="pillar-item">
+        <div class="pillar-badge">02</div>
+        <h4>Free Express Over $50</h4>
+        <p>Same-day dispatch from regional QUIKLY fulfillment hubs.</p>
+      </div>
+      <div class="pillar-item">
+        <div class="pillar-badge">03</div>
+        <h4>Engineer-Led Support</h4>
+        <p>24/7 live technical guidance for clusters, audio &amp; workstations.</p>
+      </div>
+      <div class="pillar-item">
+        <div class="pillar-badge">04</div>
+        <h4>30-Day Trial &amp; Returns</h4>
+        <p>Test any workstation or edge device in your workflow risk-free.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modern Rounded Footer -->
+  <footer class="site-footer container-main">
+    <div class="footer-surface">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">QUIKLY</div>
+          <p class="footer-desc">
+            Precision AI edge hardware, developer workstations, and cloud software engineered for modern builders.
+          </p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="you@company.com" required />
+            <button type="submit" class="btn btn-brand btn-sm">Join Drops</button>
+          </form>
+        </div>
+
+        <div>
+          <h4>Catalog</h4>
+          <ul>
+            <li><button class="footer-link" data-quick-category="Cloud Hardware">Cloud Hardware</button></li>
+            <li><button class="footer-link" data-quick-category="Workstations">Workstations</button></li>
+            <li><button class="footer-link" data-quick-category="Audio & Smart">Audio &amp; Smart</button></li>
+            <li><button class="footer-link" data-quick-category="Software & Plans">Software &amp; Plans</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li><button class="footer-link" id="footerOrdersLink">Order History</button></li>
+            <li><button class="footer-link" id="footerWishlistLink">Saved Wishlist</button></li>
+            <li><button class="footer-link" id="footerCartLink">Shopping Bag</button></li>
+            <li><button class="footer-link" id="footerLocationLink">Shipping Region</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Active Codes</h4>
+          <ul class="promo-list">
+            <li><code>CLOUDX10</code> — 10% off bag</li>
+            <li><code>WELCOME20</code> — $20 off $100+</li>
+          </ul>
+          <a href="#top" class="footer-top-link" id="backToTop">↑ Back to top</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 QUIKLY. Designed for fast commerce.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Slide-over Bag / Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag" hidden>
+    <div class="drawer-header">
+      <h2>Your Bag <span id="drawerCartCount">(0)</span></h2>
+      <button class="icon-close-btn" id="closeCartDrawer" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="free-shipping-bar" id="freeShippingBar">
+      Add <strong>$50.00</strong> more for FREE Express Shipping
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartItemsList" class="cart-items-list"></div>
+
+      <div class="saved-later-section" id="savedLaterSection" hidden>
+        <h4>Saved for later (<span id="savedLaterCount">0</span>)</h4>
+        <div id="savedLaterList"></div>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="cartDrawerFooter">
+      <form class="promo-form" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (CLOUDX10)" />
+        <button type="submit" class="btn btn-soft btn-sm">Apply</button>
+      </form>
+      <div class="promo-applied" id="promoAppliedRow" hidden>
+        <span id="promoAppliedText"></span>
+        <button type="button" class="ghost-link-btn" id="removePromoBtn">Remove</button>
+      </div>
+      <div class="cart-totals">
+        <div class="total-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+        <div class="total-row discount-row" id="cartDiscountRow" hidden><span>Discount</span><span
+            id="cartDiscount">-$0.00</span></div>
+        <div class="total-row"><span>Shipping</span><span id="cartShipping">$0.00</span></div>
+        <div class="total-row grand-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      </div>
+      <button class="btn btn-brand btn-block btn-lg" id="proceedCheckoutBtn" type="button">
+        Continue to Checkout &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal modal-lg" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle"
+    hidden>
+    <button class="modal-close" data-close-modal="productModal" aria-label="Close product details">&times;</button>
+    <div class="product-modal-body" id="productModalBody"></div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal modal-md" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle"
+    hidden>
+    <button class="modal-close" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+    <div id="checkoutModalBody"></div>
+  </div>
+
+  <!-- Location Modal -->
+  <div class="modal modal-sm" id="locationModal" role="dialog" aria-modal="true" aria-labelledby="locationModalTitle"
+    hidden>
+    <button class="modal-close" data-close-modal="locationModal" aria-label="Close location modal">&times;</button>
+    <h3 id="locationModalTitle">Shipping Destination</h3>
+    <p class="modal-sub">Select a hub for delivery estimates and regional availability.</p>
+    <div class="preset-locations">
+      <button type="button" class="preset-loc-btn" data-loc="Bengaluru 560001">Bengaluru 560001</button>
+      <button type="button" class="preset-loc-btn" data-loc="Mumbai 400001">Mumbai 400001</button>
+      <button type="button" class="preset-loc-btn" data-loc="New York, NY 10001">New York, NY 10001</button>
+      <button type="button" class="preset-loc-btn" data-loc="San Francisco, CA 94105">San Francisco, CA 94105</button>
+    </div>
+    <form id="customLocationForm" class="stack-form">
+      <label for="customLocationInput">Or enter city &amp; postal code</label>
+      <div class="inline-form">
+        <input type="text" id="customLocationInput" placeholder="e.g. Austin, TX 78701" required />
+        <button type="submit" class="btn btn-brand">Update</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Account Modal -->
+  <div class="modal modal-sm" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle"
+    hidden>
+    <button class="modal-close" data-close-modal="accountModal" aria-label="Close account modal">&times;</button>
+    <div id="accountModalBody"></div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div class="modal modal-md" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersModalTitle"
+    hidden>
+    <button class="modal-close" data-close-modal="ordersModal" aria-label="Close orders modal">&times;</button>
+    <h3 id="ordersModalTitle">Order History</h3>
+    <div id="ordersModalBody" class="orders-modal-body"></div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal modal-md" id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle"
+    hidden>
+    <button class="modal-close" data-close-modal="wishlistModal" aria-label="Close wishlist modal">&times;</button>
+    <h3 id="wishlistModalTitle">Saved Wishlist</h3>
+    <div id="wishlistModalBody" class="wishlist-modal-body"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
